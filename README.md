@@ -120,7 +120,7 @@ API documentation: `http://localhost:8000/docs`
 ### POST /api/scan
 Scan a URL and get classification results
 ```bash
-curl -X POST "http://localhost:8000/api/scan" \
+curl -X POST "https://schoolprojo-testproduction-1.onrender.com/api/scan" \
   -H "Content-Type: application/json" \
   -d '"https://example.com"'
 ```
@@ -128,7 +128,7 @@ curl -X POST "http://localhost:8000/api/scan" \
 ### POST /api/scan/save
 Scan a URL and save results to database
 ```bash
-curl -X POST "http://localhost:8000/api/scan/save" \
+curl -X POST "https://schoolprojo-testproduction-1.onrender.com/api/scan/save" \
   -H "Content-Type: application/json" \
   -d '"https://example.com"'
 ```
@@ -136,25 +136,25 @@ curl -X POST "http://localhost:8000/api/scan/save" \
 ### GET /api/scans
 Get all saved scans
 ```bash
-curl "http://localhost:8000/api/scans"
+curl "https://schoolprojo-testproduction-1.onrender.com/api/scans"
 ```
 
 ### GET /api/scans/{scan_id}
 Get detailed scan by ID
 ```bash
-curl "http://localhost:8000/api/scans/{scan_id}"
+curl "https://schoolprojo-testproduction-1.onrender.com/api/scans/{scan_id}"
 ```
 
 ### GET /api/statistics
 Get classification statistics
 ```bash
-curl "http://localhost:8000/api/statistics"
+curl "https://schoolprojo-testproduction-1.onrender.com/api/statistics"
 ```
 
 ### DELETE /api/scans/{scan_id}
 Delete a scan by ID
 ```bash
-curl -X DELETE "http://localhost:8000/api/scans/{scan_id}"
+curl -X DELETE "https://schoolprojo-testproduction-1.onrender.com/api/scans/{scan_id}"
 ```
 
 ## Backend Architecture
@@ -203,7 +203,8 @@ The backend uses a **fallback architecture**:
 
 ### Frontend
 - Update `API_URL` in `app/(tabs)/scanner.tsx` to match your backend URL
-- Default: `http://localhost:8000`
+- Production: `https://schoolprojo-testproduction-1.onrender.com`
+- Development: `http://localhost:8000`
 
 ### Backend
 - Update CORS settings in `backend/main.py` for production

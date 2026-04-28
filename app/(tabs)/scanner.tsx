@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useThemeContext } from '@/context/ThemeContext';
 import { Colors } from '@/constants/theme';
 
-const API_URL = 'http://localhost:8000';
+const API_URL = 'https://schoolprojo-testproduction-1.onrender.com';
 
 export default function ScannerScreen() {
   const { isDarkMode } = useThemeContext();
