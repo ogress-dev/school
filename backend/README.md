@@ -61,6 +61,8 @@ This backend is based on the [schoolprojo-testproduction](https://github.com/ogr
 
 Visit `http://localhost:8000/docs` for interactive API documentation (Swagger UI).
 
+**Production API**: `https://schoolprojo-testproduction-1.onrender.com/docs`
+
 ---
 
 Part of the **URL Guard Pro** mobile application.
