@@ -1,50 +1,237 @@
-# Welcome to your Expo app 👋
+# URL Guard Pro - Advanced URL Security
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A React Native/Expo mobile application for advanced URL security scanning and threat detection powered by machine learning.
 
-## Get started
+## Features
 
-1. Install dependencies
+### Mobile App (Expo/React Native)
+- **URL Security Scanning**: Scan URLs for potential security threats
+- **Real-time Analysis**: Instant URL analysis with powerful security engines
+- **Privacy First**: Your security and privacy are our top priority
+- **Dark Mode Support**: Toggle between light and dark themes
+- **Scan History**: View and manage your previous URL scans
+- **Security Tips**: Learn about URL security best practices
 
-   ```bash
-   npm install
-   ```
+### Backend (FastAPI)
+- **ML-Powered Classification**: Uses trained models to classify URLs as:
+  - Benign (Safe)
+  - Phishing
+  - Malware
+  - Defacement
+- **Feature Extraction**: Analyzes URL characteristics including:
+  - URL length and structure
+  - HTTPS usage
+  - Suspicious characters and keywords
+  - IP-based URLs
+  - Multiple subdomains
+- **Risk Assessment**: Provides confidence scores and risk factors
+- **Security Recommendations**: Get actionable security advice
+- **SQLite Database**: Stores scan history and results
 
-2. Start the app
+## Screenshots
 
-   ```bash
-   npx expo start
-   ```
+### Home Screen
+- URL Guard Pro logo and branding
+- Quick action buttons
+- Security tips and important notes
 
-In the output, you'll find options to open the app in a
+### Scanner Screen
+- Enter URL to scan
+- View real-time classification results
+- See confidence scores and risk factors
+- Get security recommendations
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+### Settings Screen
+- Dark mode toggle
+- Privacy policy and terms of service
+- App version and model information
+- Support contact details
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## Tech Stack
 
-## Get a fresh project
+### Frontend
+- **Framework**: React Native with Expo Router
+- **Language**: TypeScript
+- **Styling**: React Native StyleSheet
+- **State Management**: React Context API
 
-When you're ready, run:
+### Backend
+- **Framework**: FastAPI (Python)
+- **Database**: SQLite with SQLAlchemy ORM
+- **ML Libraries**: scikit-learn, pandas, numpy
+- **API Documentation**: Automatic OpenAPI/Swagger docs
 
+## Installation
+
+### Prerequisites
+- Node.js (v16 or later)
+- Python (v3.8 or later)
+- Expo CLI (`npm install -g expo-cli`)
+
+### Mobile App Setup
 ```bash
-npm run reset-project
+# Clone the repository
+git clone https://github.com/ogress-dev/school.git
+cd school
+
+# Install dependencies
+npm install
+
+# Start the Expo development server
+npx expo start
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Backend Setup
+```bash
+cd backend
 
-## Learn more
+# Create virtual environment
+python3 -m venv venv
 
-To learn more about developing your project with Expo, look at the following resources:
+# Activate virtual environment
+source venv/bin/activate  # On Windows: venv\Scripts\activate
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+# Install dependencies
+pip install -r requirements.txt
 
-## Join the community
+# Start the FastAPI server
+bash start.sh
+# or
+uvicorn main:app --reload --host 0.0.0.0 --port 8000
+```
 
-Join our community of developers creating universal apps.
+The backend API will be available at `http://localhost:8000`
+API documentation: `http://localhost:8000/docs`
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Usage
+
+1. **Start the backend server** (see Backend Setup above)
+2. **Start the mobile app** (see Mobile App Setup above)
+3. **Scan a URL**:
+   - Navigate to the Scanner tab
+   - Enter a URL in the input field
+   - Tap "Start Security Scan"
+   - View the classification results, risk factors, and recommendations
+4. **View History**: Tap "History" to see previous scans
+5. **Toggle Dark Mode**: Go to Settings and toggle the dark mode switch
+
+## API Endpoints
+
+### POST /api/scan
+Scan a URL and get classification results
+```bash
+curl -X POST "http://localhost:8000/api/scan" \
+  -H "Content-Type: application/json" \
+  -d '"https://example.com"'
+```
+
+### POST /api/scan/save
+Scan a URL and save results to database
+```bash
+curl -X POST "http://localhost:8000/api/scan/save" \
+  -H "Content-Type: application/json" \
+  -d '"https://example.com"'
+```
+
+### GET /api/scans
+Get all saved scans
+```bash
+curl "http://localhost:8000/api/scans"
+```
+
+### GET /api/scans/{scan_id}
+Get detailed scan by ID
+```bash
+curl "http://localhost:8000/api/scans/{scan_id}"
+```
+
+### GET /api/statistics
+Get classification statistics
+```bash
+curl "http://localhost:8000/api/statistics"
+```
+
+### DELETE /api/scans/{scan_id}
+Delete a scan by ID
+```bash
+curl -X DELETE "http://localhost:8000/api/scans/{scan_id}"
+```
+
+## Backend Architecture
+
+### Project Structure
+```
+backend/
+├── main.py              # FastAPI application entry point
+├── models.py            # Pydantic schemas for API
+├── database.py          # SQLAlchemy models and database setup
+├── model_loader.py     # ML model loader with fallback
+├── classifier.py        # URL classification logic
+├── routers/
+│   ├── __init__.py
+│   └── scans.py       # API route handlers
+├── trained_models/      # Directory for trained ML models
+├── requirements.txt     # Python dependencies
+└── start.sh           # Startup script
+```
+
+### ML Model Integration
+
+The backend uses a **fallback architecture**:
+1. First attempts to load trained ML models from `trained_models/` directory
+2. Falls back to rule-based classification if models aren't available
+3. Place your trained models as:
+   - `trained_models/tfidf_vectorizer.pkl`
+   - `trained_models/logistic_classifier.pkl`
+   - `trained_models/label_encoder.pkl`
+
+## Model Information
+
+- **Model Version**: URL Guard Pro v3.2.1
+- **Classification Types**: Benign, Phishing, Malware, Defacement
+- **Features Analyzed**:
+  - URL length
+  - HTTPS presence
+  - Suspicious characters
+  - IP address usage
+  - Subdomain count
+  - Port specifications
+  - Keyword detection
+  - Character n-grams (ML)
+
+## Configuration
+
+### Frontend
+- Update `API_URL` in `app/(tabs)/scanner.tsx` to match your backend URL
+- Default: `http://localhost:8000`
+
+### Backend
+- Update CORS settings in `backend/main.py` for production
+- Configure database URL in `backend/database.py`
+- Place trained models in `backend/trained_models/`
+
+## Privacy Policy
+
+We do not store or share your scanned URLs. All scans are processed securely and privately.
+
+## Terms of Service
+
+Use responsibly for security purposes only.
+
+## Support
+
+For help and support, contact: ogressmurathimi@gmail.com
+
+## About
+
+- **App Version**: 1.0.0
+- **Model Version**: URL Guard Pro v3.2.1
+- **Powered by**: URL Guardian
+
+## License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+---
+
+**Professional URL Security for Everyone**
